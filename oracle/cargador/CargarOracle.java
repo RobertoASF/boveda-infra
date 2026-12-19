@@ -35,13 +35,13 @@ public class CargarOracle {
         String url = "jdbc:oracle:thin:@" + requerida(env, "DB_ALIAS") + "?TNS_ADMIN=" + wallet;
         Path repos = Path.of(env.getOrDefault("REPOS_DIR", ".."));
 
-        try (Connection admin = DriverManager.getConnection(url, "ADMIN", requerida(env, "ORACLE_ADMIN_PASSWORD"))) {
+        try (Connection admin = DriverManager.getConnection(url, "ADMIN", requerida(env, "ORACLE_ADMIN_PASSWORD").strip())) {
             for (String[] esquema : ESQUEMAS) {
                 crearUsuario(admin, esquema[0], requerida(env, esquema[1]));
             }
         }
         for (String[] esquema : ESQUEMAS) {
-            try (Connection conexion = DriverManager.getConnection(url, esquema[0], env.get(esquema[1]))) {
+            try (Connection conexion = DriverManager.getConnection(url, esquema[0], env.get(esquema[1]).strip())) {
                 cargar(conexion, esquema[0], repos.resolve(esquema[2]).resolve("db"));
             }
         }
@@ -49,6 +49,7 @@ public class CargarOracle {
     }
 
     private static void crearUsuario(Connection admin, String usuario, String clave) throws SQLException {
+        clave = clave.strip();
         if (clave.contains("\"")) {
             throw new IllegalArgumentException("La clave de " + usuario + " no puede tener comillas dobles");
         }
@@ -57,7 +58,10 @@ public class CargarOracle {
             try (ResultSet fila = consulta.executeQuery()) {
                 fila.next();
                 if (fila.getInt(1) > 0) {
-                    System.out.println(usuario + ": ya existe, se mantiene");
+                    try (Statement sentencia = admin.createStatement()) {
+                        sentencia.execute("ALTER USER " + usuario + " IDENTIFIED BY \"" + clave + "\"");
+                    }
+                    System.out.println(usuario + ": ya existe, se actualiza la clave");
                     return;
                 }
             }

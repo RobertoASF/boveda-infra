@@ -4,6 +4,7 @@ set -euo pipefail
 cd "$(dirname "$0")/../.."
 # Lee el .env de forma literal: los valores pueden tener espacios o símbolos.
 while IFS= read -r linea || [ -n "$linea" ]; do
+  linea="${linea%$'\r'}"
   [[ "$linea" =~ ^[[:space:]]*([A-Z0-9_]+)=(.*)$ ]] && export "${BASH_REMATCH[1]}=${BASH_REMATCH[2]}"
 done < .env
 M2="${M2_REPO:-$HOME/.m2/repository}"
