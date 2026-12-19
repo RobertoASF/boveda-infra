@@ -1,0 +1,143 @@
+# Bóveda Mítica: los 7 contenedores con las imágenes publicadas en Docker Hub.
+# Uso: copiar .env.ejemplo a .env, completar las claves y ejecutar `docker compose up -d`.
+
+x-microservicio: &microservicio
+  restart: unless-stopped
+  networks:
+    - boveda
+  volumes:
+    - ${WALLET_DIR:?Define WALLET_DIR en .env}:/wallet:ro
+  environment: &entorno-comun
+    DB_URL: jdbc:oracle:thin:@${DB_ALIAS:-dbfullstack3_tp}?TNS_ADMIN=/wallet
+    JWT_SECRETO: ${JWT_SECRETO:?Define JWT_SECRETO en .env}
+    JAVA_OPTS: ${JAVA_OPTS:--Xms96m -Xmx256m}
+  mem_limit: ${MEMORIA_SERVICIO:-448m}
+  healthcheck: &salud
+    # La imagen eclipse-temurin no trae curl; bash abre la conexión HTTP directamente.
+    test: ["CMD", "bash", "-c", "exec 3<>/dev/tcp/localhost/$$PUERTO && printf 'GET /actuator/health HTTP/1.0\\r\\n\\r\\n' >&3 && grep -q '\"UP\"' <&3"]
+    interval: 15s
+    timeout: 5s
+    retries: 10
+    start_period: 60s
+
+services:
+  ms-usuarios:
+    <<: *microservicio
+    image: ${DOCKERHUB_USUARIO:?Define DOCKERHUB_USUARIO en .env}/boveda-ms-usuarios:${TAG:-1.0.0}
+    container_name: boveda-ms-usuarios
+    environment:
+      <<: *entorno-comun
+      PUERTO: 8081
+      DB_USUARIO: BOVEDA_USUARIOS
+      DB_CLAVE: ${DB_CLAVE_USUARIOS:?Define DB_CLAVE_USUARIOS en .env}
+      JWT_HORAS: ${JWT_HORAS:-8}
+
+  ms-catalogo:
+    <<: *microservicio
+    image: ${DOCKERHUB_USUARIO}/boveda-ms-catalogo:${TAG:-1.0.0}
+    container_name: boveda-ms-catalogo
+    environment:
+      <<: *entorno-comun
+      PUERTO: 8082
+      DB_USUARIO: BOVEDA_CATALOGO
+      DB_CLAVE: ${DB_CLAVE_CATALOGO:?Define DB_CLAVE_CATALOGO en .env}
+      CLAVE_INTERNA: ${CLAVE_INTERNA:?Define CLAVE_INTERNA en .env}
+
+  ms-pedidos:
+    <<: *microservicio
+    image: ${DOCKERHUB_USUARIO}/boveda-ms-pedidos:${TAG:-1.0.0}
+    container_name: boveda-ms-pedidos
+    environment:
+      <<: *entorno-comun
+      PUERTO: 8083
+      DB_USUARIO: BOVEDA_PEDIDOS
+      DB_CLAVE: ${DB_CLAVE_PEDIDOS:?Define DB_CLAVE_PEDIDOS en .env}
+      CATALOGO_URL: http://ms-catalogo:8082
+      CLAVE_INTERNA: ${CLAVE_INTERNA}
+    depends_on:
+      ms-catalogo:
+        condition: service_healthy
+
+  ms-foro:
+    <<: *microservicio
+    image: ${DOCKERHUB_USUARIO}/boveda-ms-foro:${TAG:-1.0.0}
+    container_name: boveda-ms-foro
+    environment:
+      <<: *entorno-comun
+      PUERTO: 8084
+      DB_USUARIO: BOVEDA_FORO
+      DB_CLAVE: ${DB_CLAVE_FORO:?Define DB_CLAVE_FORO en .env}
+      CLAVE_INTERNA: ${CLAVE_INTERNA}
+
+  ms-moderacion:
+    <<: *microservicio
+    image: ${DOCKERHUB_USUARIO}/boveda-ms-moderacion:${TAG:-1.0.0}
+    container_name: boveda-ms-moderacion
+    environment:
+      <<: *entorno-comun
+      PUERTO: 8085
+      DB_USUARIO: BOVEDA_MODERACION
+      DB_CLAVE: ${DB_CLAVE_MODERACION:?Define DB_CLAVE_MODERACION en .env}
+      FORO_URL: http://ms-foro:8084
+      CLAVE_INTERNA: ${CLAVE_INTERNA}
+    depends_on:
+      ms-foro:
+        condition: service_healthy
+
+  gateway:
+    image: ${DOCKERHUB_USUARIO}/boveda-gateway:${TAG:-1.0.0}
+    container_name: boveda-gateway
+    restart: unless-stopped
+    networks:
+      - boveda
+    ports:
+      - "${GATEWAY_PUERTO:-8080}:8080"
+    mem_limit: ${MEMORIA_SERVICIO:-448m}
+    environment:
+      PUERTO: 8080
+      JAVA_OPTS: ${JAVA_OPTS:--Xms96m -Xmx256m}
+      USUARIOS_URL: http://ms-usuarios:8081
+      CATALOGO_URL: http://ms-catalogo:8082
+      PEDIDOS_URL: http://ms-pedidos:8083
+      FORO_URL: http://ms-foro:8084
+      MODERACION_URL: http://ms-moderacion:8085
+      CORS_ORIGENES: ${CORS_ORIGENES:-http://localhost,http://localhost:5173}
+    healthcheck:
+      <<: *salud
+      test: ["CMD", "bash", "-c", "exec 3<>/dev/tcp/localhost/8080 && printf 'GET /actuator/health HTTP/1.0\\r\\n\\r\\n' >&3 && grep -q '\"UP\"' <&3"]
+      start_period: 30s
+    depends_on:
+      ms-usuarios:
+        condition: service_healthy
+      ms-catalogo:
+        condition: service_healthy
+      ms-pedidos:
+        condition: service_healthy
+      ms-foro:
+        condition: service_healthy
+      ms-moderacion:
+        condition: service_healthy
+
+  frontend:
+    image: ${DOCKERHUB_USUARIO}/boveda-frontend:${TAG:-1.0.0}
+    container_name: boveda-frontend
+    restart: unless-stopped
+    networks:
+      - boveda
+    ports:
+      - "${FRONTEND_PUERTO:-80}:80"
+    environment:
+      # URL pública del gateway tal como la ve el navegador.
+      API_URL: ${API_URL:-http://localhost:8080}
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -O /dev/null http://localhost/ || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+    depends_on:
+      gateway:
+        condition: service_healthy
+
+networks:
+  boveda:
+    name: boveda-red

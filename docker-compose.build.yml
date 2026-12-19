@@ -1,0 +1,18 @@
+# Construye las imágenes desde los repositorios hermanos en lugar de descargarlas.
+# Uso: docker compose -f docker-compose.yml -f docker-compose.build.yml up -d --build
+
+services:
+  ms-usuarios:
+    build: ../boveda-ms-usuarios
+  ms-catalogo:
+    build: ../boveda-ms-catalogo
+  ms-pedidos:
+    build: ../boveda-ms-pedidos
+  ms-foro:
+    build: ../boveda-ms-foro
+  ms-moderacion:
+    build: ../boveda-ms-moderacion
+  gateway:
+    build: ../boveda-gateway
+  frontend:
+    build: ../boveda-frontend

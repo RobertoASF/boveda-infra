@@ -1,0 +1,6 @@
+.env
+Wallet*/
+wallet/
+*.log
+.idea/
+.vscode/
