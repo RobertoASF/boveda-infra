@@ -153,6 +153,51 @@ Cuentas de demostración:
 | `moderador` | `Moderador#2026` | MODERADOR |
 | `cliente` | `Cliente#2026` | CLIENTE |
 
+## 6. Análisis con SonarQube
+
+Levanto SonarQube Community en local, cambio la clave inicial de `admin` y genero un token de análisis en "My Account > Security" (tipo "Global Analysis Token"):
+
+```bash
+docker run -d --name boveda-sonarqube -p 9000:9000 sonarqube:community
+```
+
+Microservicios y gateway (JaCoCo exige 80% en `verify` y Sonar lee `target/site/jacoco/jacoco.xml`):
+
+```bash
+cd boveda-ms-usuarios
+mvn -B verify sonar:sonar -Dsonar.host.url=http://localhost:9000 -Dsonar.token=TU_TOKEN
+```
+
+Arquetipo (la plantilla se mide sobre el proyecto que genera su prueba de integración):
+
+```bash
+cd boveda-arquetipo
+mvn -B install
+cd target/test-classes/projects/basico/project/boveda-ms-prueba
+mvn -B sonar:sonar -Dsonar.host.url=http://localhost:9000 -Dsonar.token=TU_TOKEN -Dsonar.projectKey=boveda-arquetipo -Dsonar.projectName=boveda-arquetipo -Dsonar.scm.disabled=true
+```
+
+Frontend (`sonar-project.properties` lee `coverage/boveda-frontend/lcov.info`):
+
+```bash
+cd boveda-frontend
+npm run test:ci
+npx @sonar/scan -Dsonar.host.url=http://localhost:9000 -Dsonar.token=TU_TOKEN
+```
+
+El token se pasa solo por línea de comandos, no queda en ningún archivo del repositorio. Las exclusiones de cobertura en Sonar son las mismas de JaCoCo: clase `Aplicacion` en todos y, en los microservicios, los paquetes `config`, `dto` y `entity`.
+
+| Proyecto | Cobertura Sonar | Quality Gate |
+| --- | --- | --- |
+| boveda-arquetipo | 93,8% | Passed |
+| boveda-gateway | 95,8% | Passed |
+| boveda-ms-usuarios | 99,6% | Passed |
+| boveda-ms-catalogo | 99,1% | Passed |
+| boveda-ms-pedidos | 97,2% | Passed |
+| boveda-ms-foro | 98,1% | Passed |
+| boveda-ms-moderacion | 97,5% | Passed |
+| boveda-frontend | 97,4% | Passed |
+
 ## Variables de `.env`
 
 | Variable | Uso |
