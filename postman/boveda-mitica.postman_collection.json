@@ -1,0 +1,2665 @@
+{
+  "info": {
+    "_postman_id": "eb05807e-19f8-5264-bd22-d16cf48a85df",
+    "name": "Bóveda Mítica",
+    "description": "Pruebas de la API de Bóveda Mítica a través del gateway. Ejecutar en orden con el Collection Runner: cada carpeta usa variables que guarda la anterior.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "01 Autenticación y usuarios",
+      "description": "",
+      "item": [
+        {
+          "name": "Login admin",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Usa el formato común', () => { const r = pm.response.json(); pm.expect(r).to.have.property('exito'); pm.expect(r).to.have.property('mensaje'); });",
+                  "pm.test('exito es true', () => pm.expect(pm.response.json().exito).to.be.true);",
+                  "const datos = pm.response.json().datos;",
+                  "pm.test('Entrega el token', () => pm.expect(datos.token).to.be.a('string'));",
+                  "pm.collectionVariables.set('tokenAdmin', datos.token);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "login"
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"usuario\": \"admin\",\n  \"clave\": \"Admin#2026\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Login moderador",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Usa el formato común', () => { const r = pm.response.json(); pm.expect(r).to.have.property('exito'); pm.expect(r).to.have.property('mensaje'); });",
+                  "pm.test('exito es true', () => pm.expect(pm.response.json().exito).to.be.true);",
+                  "const datos = pm.response.json().datos;",
+                  "pm.test('Entrega el token', () => pm.expect(datos.token).to.be.a('string'));",
+                  "pm.collectionVariables.set('tokenModerador', datos.token);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "login"
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"usuario\": \"moderador\",\n  \"clave\": \"Moderador#2026\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Login cliente",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Usa el formato común', () => { const r = pm.response.json(); pm.expect(r).to.have.property('exito'); pm.expect(r).to.have.property('mensaje'); });",
+                  "pm.test('exito es true', () => pm.expect(pm.response.json().exito).to.be.true);",
+                  "const datos = pm.response.json().datos;",
+                  "pm.test('Entrega el token', () => pm.expect(datos.token).to.be.a('string'));",
+                  "pm.collectionVariables.set('tokenCliente', datos.token);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "login"
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"usuario\": \"cliente\",\n  \"clave\": \"Cliente#2026\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Login con clave incorrecta (401)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 401', () => pm.response.to.have.status(401));",
+                  "pm.test('Usa el formato común', () => { const r = pm.response.json(); pm.expect(r).to.have.property('exito'); pm.expect(r).to.have.property('mensaje'); });",
+                  "pm.test('exito es false', () => pm.expect(pm.response.json().exito).to.be.false);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "login"
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"usuario\": \"cliente\",\n  \"clave\": \"Incorrecta#1\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Registro con clave débil (400)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 400', () => pm.response.to.have.status(400));",
+                  "pm.test('Usa el formato común', () => { const r = pm.response.json(); pm.expect(r).to.have.property('exito'); pm.expect(r).to.have.property('mensaje'); });",
+                  "pm.test('exito es false', () => pm.expect(pm.response.json().exito).to.be.false);",
+                  "pm.test('Informa el campo clave', () => pm.expect(pm.response.json().datos).to.have.property('clave'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/registro",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "registro"
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombreUsuario\": \"debil\",\n  \"correo\": \"debil@correo.cl\",\n  \"clave\": \"abc\",\n  \"nombre\": \"Ana\",\n  \"apellido\": \"Pérez\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Registro de un jugador de prueba",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.collectionVariables.set('sufijo', Date.now().toString().slice(-8));"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 201', () => pm.response.to.have.status(201));",
+                  "pm.test('Usa el formato común', () => { const r = pm.response.json(); pm.expect(r).to.have.property('exito'); pm.expect(r).to.have.property('mensaje'); });",
+                  "pm.test('exito es true', () => pm.expect(pm.response.json().exito).to.be.true);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/registro",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "registro"
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombreUsuario\": \"jugador_{{sufijo}}\",\n  \"correo\": \"jugador_{{sufijo}}@correo.cl\",\n  \"clave\": \"Jugador#2026\",\n  \"nombre\": \"Jugador\",\n  \"apellido\": \"Prueba\",\n  \"telefono\": \"+56987654321\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Login jugador de prueba",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Usa el formato común', () => { const r = pm.response.json(); pm.expect(r).to.have.property('exito'); pm.expect(r).to.have.property('mensaje'); });",
+                  "pm.test('exito es true', () => pm.expect(pm.response.json().exito).to.be.true);",
+                  "const datos = pm.response.json().datos;",
+                  "pm.test('Entrega el token', () => pm.expect(datos.token).to.be.a('string'));",
+                  "pm.collectionVariables.set('tokenJugador', datos.token);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "login"
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"usuario\": \"jugador_{{sufijo}}\",\n  \"clave\": \"Jugador#2026\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Recuperar clave (código de demostración)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Usa el formato común', () => { const r = pm.response.json(); pm.expect(r).to.have.property('exito'); pm.expect(r).to.have.property('mensaje'); });",
+                  "pm.test('exito es true', () => pm.expect(pm.response.json().exito).to.be.true);",
+                  "pm.test('Devuelve el código de 6 dígitos', () => pm.expect(String(pm.response.json().datos.codigo)).to.match(/^\\d{6}$/));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/recuperar",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "recuperar"
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"correo\": \"cliente@bovedamitica.cl\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Mi perfil",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Usa el formato común', () => { const r = pm.response.json(); pm.expect(r).to.have.property('exito'); pm.expect(r).to.have.property('mensaje'); });",
+                  "pm.test('exito es true', () => pm.expect(pm.response.json().exito).to.be.true);",
+                  "pm.test('Es la cuenta cliente', () => pm.expect(pm.response.json().datos.nombreUsuario).to.eql('cliente'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/usuarios/me",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "usuarios",
+                "me"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenCliente}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Perfil sin token (401)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 401', () => pm.response.to.have.status(401));",
+                  "pm.test('Usa el formato común', () => { const r = pm.response.json(); pm.expect(r).to.have.property('exito'); pm.expect(r).to.have.property('mensaje'); });",
+                  "pm.test('exito es false', () => pm.expect(pm.response.json().exito).to.be.false);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/usuarios/me",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "usuarios",
+                "me"
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          }
+        },
+        {
+          "name": "Admin lista usuarios",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Usa el formato común', () => { const r = pm.response.json(); pm.expect(r).to.have.property('exito'); pm.expect(r).to.have.property('mensaje'); });",
+                  "pm.test('exito es true', () => pm.expect(pm.response.json().exito).to.be.true);",
+                  "pm.test('Incluye las 3 cuentas demo', () => pm.expect(pm.response.json().datos.length).to.be.at.least(3));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/usuarios",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "usuarios"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenAdmin}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Cliente lista usuarios (403)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 403', () => pm.response.to.have.status(403));",
+                  "pm.test('Usa el formato común', () => { const r = pm.response.json(); pm.expect(r).to.have.property('exito'); pm.expect(r).to.have.property('mensaje'); });",
+                  "pm.test('exito es false', () => pm.expect(pm.response.json().exito).to.be.false);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/usuarios",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "usuarios"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenCliente}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "02 Catálogo",
+      "description": "",
+      "item": [
+        {
+          "name": "Ediciones",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Usa el formato común', () => { const r = pm.response.json(); pm.expect(r).to.have.property('exito'); pm.expect(r).to.have.property('mensaje'); });",
+                  "pm.test('exito es true', () => pm.expect(pm.response.json().exito).to.be.true);",
+                  "pm.test('Tiene 3 ediciones', () => pm.expect(pm.response.json().datos.length).to.eql(3));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/ediciones",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "ediciones"
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          }
+        },
+        {
+          "name": "Productos de Imperio ordenados por precio",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Usa el formato común', () => { const r = pm.response.json(); pm.expect(r).to.have.property('exito'); pm.expect(r).to.have.property('mensaje'); });",
+                  "pm.test('exito es true', () => pm.expect(pm.response.json().exito).to.be.true);",
+                  "const lista = pm.response.json().datos;",
+                  "pm.test('Solo trae productos de Imperio', () => lista.forEach(p => pm.expect(p.edicion.codigo).to.eql('IMPERIO')));",
+                  "const disponible = lista.find(p => p.stock > 2);",
+                  "if (disponible) { pm.collectionVariables.set('productoId', disponible.id); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/productos?edicion=IMPERIO&orden=PRECIO_ASC",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "productos"
+              ],
+              "query": [
+                {
+                  "key": "edicion",
+                  "value": "IMPERIO"
+                },
+                {
+                  "key": "orden",
+                  "value": "PRECIO_ASC"
+                }
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          }
+        },
+        {
+          "name": "Destacados",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Usa el formato común', () => { const r = pm.response.json(); pm.expect(r).to.have.property('exito'); pm.expect(r).to.have.property('mensaje'); });",
+                  "pm.test('exito es true', () => pm.expect(pm.response.json().exito).to.be.true);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/productos/destacados",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "productos",
+                "destacados"
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          }
+        },
+        {
+          "name": "Detalle de producto",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Usa el formato común', () => { const r = pm.response.json(); pm.expect(r).to.have.property('exito'); pm.expect(r).to.have.property('mensaje'); });",
+                  "pm.test('exito es true', () => pm.expect(pm.response.json().exito).to.be.true);",
+                  "pm.test('Trae precio y stock', () => { const p = pm.response.json().datos; pm.expect(p.precio).to.be.above(0); pm.expect(p).to.have.property('stock'); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/productos/{{productoId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "productos",
+                "{{productoId}}"
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          }
+        },
+        {
+          "name": "Producto inexistente (404)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 404', () => pm.response.to.have.status(404));",
+                  "pm.test('Usa el formato común', () => { const r = pm.response.json(); pm.expect(r).to.have.property('exito'); pm.expect(r).to.have.property('mensaje'); });",
+                  "pm.test('exito es false', () => pm.expect(pm.response.json().exito).to.be.false);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/productos/999999",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "productos",
+                "999999"
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          }
+        },
+        {
+          "name": "Admin ve el catálogo completo",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Usa el formato común', () => { const r = pm.response.json(); pm.expect(r).to.have.property('exito'); pm.expect(r).to.have.property('mensaje'); });",
+                  "pm.test('exito es true', () => pm.expect(pm.response.json().exito).to.be.true);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/productos/admin",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "productos",
+                "admin"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenAdmin}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Cliente intenta crear producto (403)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 403', () => pm.response.to.have.status(403));",
+                  "pm.test('Usa el formato común', () => { const r = pm.response.json(); pm.expect(r).to.have.property('exito'); pm.expect(r).to.have.property('mensaje'); });",
+                  "pm.test('exito es false', () => pm.expect(pm.response.json().exito).to.be.false);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/productos",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "productos"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenCliente}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"sku\": \"IM-PRUEBA-SOB\",\n  \"nombre\": \"Sobre de prueba\",\n  \"descripcion\": \"Producto de prueba para validar permisos.\",\n  \"edicion\": \"IMPERIO\",\n  \"tipo\": \"SOBRE\",\n  \"rareza\": \"COMUN\",\n  \"precio\": 1000,\n  \"stock\": 1,\n  \"ilustracion\": \"imperio\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "03 Pedidos (flujo de compra)",
+      "description": "",
+      "item": [
+        {
+          "name": "Despacho sin dirección (400)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 400', () => pm.response.to.have.status(400));",
+                  "pm.test('Usa el formato común', () => { const r = pm.response.json(); pm.expect(r).to.have.property('exito'); pm.expect(r).to.have.property('mensaje'); });",
+                  "pm.test('exito es false', () => pm.expect(pm.response.json().exito).to.be.false);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/pedidos",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "pedidos"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenCliente}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"items\": [\n    {\n      \"productoId\": \"{{productoId}}\",\n      \"cantidad\": 1\n    }\n  ],\n  \"metodoEnvio\": \"DESPACHO\",\n  \"destinatario\": \"Cliente Demo\",\n  \"telefono\": \"+56933333333\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Crear pedido con retiro",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 201', () => pm.response.to.have.status(201));",
+                  "pm.test('Usa el formato común', () => { const r = pm.response.json(); pm.expect(r).to.have.property('exito'); pm.expect(r).to.have.property('mensaje'); });",
+                  "pm.test('exito es true', () => pm.expect(pm.response.json().exito).to.be.true);",
+                  "const p = pm.response.json().datos;",
+                  "pm.test('Queda PENDIENTE y sin costo de envío', () => { pm.expect(p.estado).to.eql('PENDIENTE'); pm.expect(p.costoEnvio).to.eql(0); });",
+                  "pm.test('El total viene del catálogo', () => pm.expect(p.total).to.eql(p.subtotal));",
+                  "pm.collectionVariables.set('pedidoId', p.id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/pedidos",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "pedidos"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenCliente}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"items\": [\n    {\n      \"productoId\": \"{{productoId}}\",\n      \"cantidad\": 1\n    }\n  ],\n  \"metodoEnvio\": \"RETIRO\",\n  \"destinatario\": \"Cliente Demo\",\n  \"telefono\": \"+56933333333\",\n  \"notas\": \"Retiro el sábado\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Mis pedidos",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Usa el formato común', () => { const r = pm.response.json(); pm.expect(r).to.have.property('exito'); pm.expect(r).to.have.property('mensaje'); });",
+                  "pm.test('exito es true', () => pm.expect(pm.response.json().exito).to.be.true);",
+                  "pm.test('Incluye el pedido creado', () => pm.expect(pm.response.json().datos.map(p => p.id)).to.include(Number(pm.collectionVariables.get('pedidoId'))));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/pedidos/mios",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "pedidos",
+                "mios"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenCliente}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Pagar pedido (pago simulado)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Usa el formato común', () => { const r = pm.response.json(); pm.expect(r).to.have.property('exito'); pm.expect(r).to.have.property('mensaje'); });",
+                  "pm.test('exito es true', () => pm.expect(pm.response.json().exito).to.be.true);",
+                  "pm.test('Queda PAGADO con comprobante', () => { const p = pm.response.json().datos; pm.expect(p.estado).to.eql('PAGADO'); pm.expect(p.codigoPago).to.match(/^BM-\\d{6}-/); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/pedidos/{{pedidoId}}/pago",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "pedidos",
+                "{{pedidoId}}",
+                "pago"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenCliente}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Pagar dos veces (409)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 409', () => pm.response.to.have.status(409));",
+                  "pm.test('Usa el formato común', () => { const r = pm.response.json(); pm.expect(r).to.have.property('exito'); pm.expect(r).to.have.property('mensaje'); });",
+                  "pm.test('exito es false', () => pm.expect(pm.response.json().exito).to.be.false);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/pedidos/{{pedidoId}}/pago",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "pedidos",
+                "{{pedidoId}}",
+                "pago"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenCliente}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Cliente intenta cambiar estado (403)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 403', () => pm.response.to.have.status(403));",
+                  "pm.test('Usa el formato común', () => { const r = pm.response.json(); pm.expect(r).to.have.property('exito'); pm.expect(r).to.have.property('mensaje'); });",
+                  "pm.test('exito es false', () => pm.expect(pm.response.json().exito).to.be.false);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/pedidos/{{pedidoId}}/estado",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "pedidos",
+                "{{pedidoId}}",
+                "estado"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenCliente}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"estado\": \"ENVIADO\",\n  \"comentario\": \"Intento\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Admin marca ENVIADO",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Usa el formato común', () => { const r = pm.response.json(); pm.expect(r).to.have.property('exito'); pm.expect(r).to.have.property('mensaje'); });",
+                  "pm.test('exito es true', () => pm.expect(pm.response.json().exito).to.be.true);",
+                  "pm.test('Queda ENVIADO y solo puede pasar a ENTREGADO', () => { const p = pm.response.json().datos; pm.expect(p.estado).to.eql('ENVIADO'); pm.expect(p.siguientesEstados).to.eql(['ENTREGADO']); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/pedidos/{{pedidoId}}/estado",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "pedidos",
+                "{{pedidoId}}",
+                "estado"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenAdmin}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"estado\": \"ENVIADO\",\n  \"comentario\": \"Listo para retiro en tienda\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Transición inválida a PAGADO (409)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 409', () => pm.response.to.have.status(409));",
+                  "pm.test('Usa el formato común', () => { const r = pm.response.json(); pm.expect(r).to.have.property('exito'); pm.expect(r).to.have.property('mensaje'); });",
+                  "pm.test('exito es false', () => pm.expect(pm.response.json().exito).to.be.false);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/pedidos/{{pedidoId}}/estado",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "pedidos",
+                "{{pedidoId}}",
+                "estado"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenAdmin}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"estado\": \"PAGADO\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Admin marca ENTREGADO",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Usa el formato común', () => { const r = pm.response.json(); pm.expect(r).to.have.property('exito'); pm.expect(r).to.have.property('mensaje'); });",
+                  "pm.test('exito es true', () => pm.expect(pm.response.json().exito).to.be.true);",
+                  "pm.test('Historial con 4 estados', () => pm.expect(pm.response.json().datos.historial.length).to.eql(4));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/pedidos/{{pedidoId}}/estado",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "pedidos",
+                "{{pedidoId}}",
+                "estado"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenAdmin}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"estado\": \"ENTREGADO\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Resumen por estado (admin)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Usa el formato común', () => { const r = pm.response.json(); pm.expect(r).to.have.property('exito'); pm.expect(r).to.have.property('mensaje'); });",
+                  "pm.test('exito es true', () => pm.expect(pm.response.json().exito).to.be.true);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/pedidos/resumen",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "pedidos",
+                "resumen"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenAdmin}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "04 Foro",
+      "description": "",
+      "item": [
+        {
+          "name": "Categorías",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Usa el formato común', () => { const r = pm.response.json(); pm.expect(r).to.have.property('exito'); pm.expect(r).to.have.property('mensaje'); });",
+                  "pm.test('exito es true', () => pm.expect(pm.response.json().exito).to.be.true);",
+                  "const lista = pm.response.json().datos;",
+                  "pm.test('Hay categorías activas', () => pm.expect(lista.length).to.be.above(0));",
+                  "pm.collectionVariables.set('categoriaId', (lista.find(c => c.slug === 'imperio') || lista[0]).id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/foro/categorias",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "foro",
+                "categorias"
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          }
+        },
+        {
+          "name": "Buscar temas",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Usa el formato común', () => { const r = pm.response.json(); pm.expect(r).to.have.property('exito'); pm.expect(r).to.have.property('mensaje'); });",
+                  "pm.test('exito es true', () => pm.expect(pm.response.json().exito).to.be.true);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/foro/temas?texto=mazo",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "foro",
+                "temas"
+              ],
+              "query": [
+                {
+                  "key": "texto",
+                  "value": "mazo"
+                }
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          }
+        },
+        {
+          "name": "Publicar sin sesión (401)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 401', () => pm.response.to.have.status(401));",
+                  "pm.test('Usa el formato común', () => { const r = pm.response.json(); pm.expect(r).to.have.property('exito'); pm.expect(r).to.have.property('mensaje'); });",
+                  "pm.test('exito es false', () => pm.expect(pm.response.json().exito).to.be.false);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/foro/temas",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "foro",
+                "temas"
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"categoriaId\": \"{{categoriaId}}\",\n  \"titulo\": \"Tema sin sesión\",\n  \"contenido\": \"No debería publicarse.\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Cliente publica un tema",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 201', () => pm.response.to.have.status(201));",
+                  "pm.test('Usa el formato común', () => { const r = pm.response.json(); pm.expect(r).to.have.property('exito'); pm.expect(r).to.have.property('mensaje'); });",
+                  "pm.test('exito es true', () => pm.expect(pm.response.json().exito).to.be.true);",
+                  "pm.collectionVariables.set('temaId', pm.response.json().datos.id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/foro/temas",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "foro",
+                "temas"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenCliente}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"categoriaId\": \"{{categoriaId}}\",\n  \"titulo\": \"Mazo base de Imperio\",\n  \"contenido\": \"¿Qué aliados recomiendan para el mazo base de Imperio?\",\n  \"productoId\": \"{{productoId}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Tema con datos inválidos (400)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 400', () => pm.response.to.have.status(400));",
+                  "pm.test('Usa el formato común', () => { const r = pm.response.json(); pm.expect(r).to.have.property('exito'); pm.expect(r).to.have.property('mensaje'); });",
+                  "pm.test('exito es false', () => pm.expect(pm.response.json().exito).to.be.false);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/foro/temas",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "foro",
+                "temas"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenCliente}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"titulo\": \"Hola\",\n  \"contenido\": \"corto\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Jugador comenta de forma ofensiva",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 201', () => pm.response.to.have.status(201));",
+                  "pm.test('Usa el formato común', () => { const r = pm.response.json(); pm.expect(r).to.have.property('exito'); pm.expect(r).to.have.property('mensaje'); });",
+                  "pm.test('exito es true', () => pm.expect(pm.response.json().exito).to.be.true);",
+                  "pm.collectionVariables.set('comentarioId', pm.response.json().datos.id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/foro/temas/{{temaId}}/comentarios",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "foro",
+                "temas",
+                "{{temaId}}",
+                "comentarios"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenJugador}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"contenido\": \"Comentario de prueba que infringe la norma de respeto.\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Moderador comenta",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 201', () => pm.response.to.have.status(201));",
+                  "pm.test('Usa el formato común', () => { const r = pm.response.json(); pm.expect(r).to.have.property('exito'); pm.expect(r).to.have.property('mensaje'); });",
+                  "pm.test('exito es true', () => pm.expect(pm.response.json().exito).to.be.true);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/foro/temas/{{temaId}}/comentarios",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "foro",
+                "temas",
+                "{{temaId}}",
+                "comentarios"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenModerador}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"contenido\": \"Recuerden revisar las normas de la comunidad antes de comentar.\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Detalle del tema",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Usa el formato común', () => { const r = pm.response.json(); pm.expect(r).to.have.property('exito'); pm.expect(r).to.have.property('mensaje'); });",
+                  "pm.test('exito es true', () => pm.expect(pm.response.json().exito).to.be.true);",
+                  "pm.test('Muestra 2 comentarios', () => pm.expect(pm.response.json().datos.comentarios.length).to.eql(2));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/foro/temas/{{temaId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "foro",
+                "temas",
+                "{{temaId}}"
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          }
+        },
+        {
+          "name": "Otro usuario edita el tema (403)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 403', () => pm.response.to.have.status(403));",
+                  "pm.test('Usa el formato común', () => { const r = pm.response.json(); pm.expect(r).to.have.property('exito'); pm.expect(r).to.have.property('mensaje'); });",
+                  "pm.test('exito es false', () => pm.expect(pm.response.json().exito).to.be.false);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/foro/temas/{{temaId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "foro",
+                "temas",
+                "{{temaId}}"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenJugador}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"categoriaId\": \"{{categoriaId}}\",\n  \"titulo\": \"Título cambiado\",\n  \"contenido\": \"Contenido cambiado por otro usuario.\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "05 Moderación",
+      "description": "",
+      "item": [
+        {
+          "name": "Normas (público)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Usa el formato común', () => { const r = pm.response.json(); pm.expect(r).to.have.property('exito'); pm.expect(r).to.have.property('mensaje'); });",
+                  "pm.test('exito es true', () => pm.expect(pm.response.json().exito).to.be.true);",
+                  "const n = pm.response.json().datos.find(x => x.codigo === 'N-01');",
+                  "pm.test('Existe la norma N-01', () => pm.expect(n).to.be.an('object'));",
+                  "pm.collectionVariables.set('normaId', n.id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/moderacion/normas",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "moderacion",
+                "normas"
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          }
+        },
+        {
+          "name": "Cliente reporta el comentario",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 201', () => pm.response.to.have.status(201));",
+                  "pm.test('Usa el formato común', () => { const r = pm.response.json(); pm.expect(r).to.have.property('exito'); pm.expect(r).to.have.property('mensaje'); });",
+                  "pm.test('exito es true', () => pm.expect(pm.response.json().exito).to.be.true);",
+                  "const r = pm.response.json().datos;",
+                  "pm.test('Queda PENDIENTE con la copia del contenido', () => { pm.expect(r.estado).to.eql('PENDIENTE'); pm.expect(r.autorNombre).to.contain('jugador_'); });",
+                  "pm.collectionVariables.set('reporteId', r.id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/moderacion/reportes",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "moderacion",
+                "reportes"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenCliente}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"tipoContenido\": \"COMENTARIO\",\n  \"contenidoId\": \"{{comentarioId}}\",\n  \"normaId\": \"{{normaId}}\",\n  \"detalle\": \"Falta de respeto\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Reporte duplicado (409)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 409', () => pm.response.to.have.status(409));",
+                  "pm.test('Usa el formato común', () => { const r = pm.response.json(); pm.expect(r).to.have.property('exito'); pm.expect(r).to.have.property('mensaje'); });",
+                  "pm.test('exito es false', () => pm.expect(pm.response.json().exito).to.be.false);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/moderacion/reportes",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "moderacion",
+                "reportes"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenCliente}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"tipoContenido\": \"COMENTARIO\",\n  \"contenidoId\": \"{{comentarioId}}\",\n  \"normaId\": \"{{normaId}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Cliente ve la cola de reportes (403)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 403', () => pm.response.to.have.status(403));",
+                  "pm.test('Usa el formato común', () => { const r = pm.response.json(); pm.expect(r).to.have.property('exito'); pm.expect(r).to.have.property('mensaje'); });",
+                  "pm.test('exito es false', () => pm.expect(pm.response.json().exito).to.be.false);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/moderacion/reportes?estado=PENDIENTE",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "moderacion",
+                "reportes"
+              ],
+              "query": [
+                {
+                  "key": "estado",
+                  "value": "PENDIENTE"
+                }
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenCliente}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Moderador ve la cola de pendientes",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Usa el formato común', () => { const r = pm.response.json(); pm.expect(r).to.have.property('exito'); pm.expect(r).to.have.property('mensaje'); });",
+                  "pm.test('exito es true', () => pm.expect(pm.response.json().exito).to.be.true);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/moderacion/reportes?estado=PENDIENTE",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "moderacion",
+                "reportes"
+              ],
+              "query": [
+                {
+                  "key": "estado",
+                  "value": "PENDIENTE"
+                }
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenModerador}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Moderador intenta banear (403)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 403', () => pm.response.to.have.status(403));",
+                  "pm.test('Usa el formato común', () => { const r = pm.response.json(); pm.expect(r).to.have.property('exito'); pm.expect(r).to.have.property('mensaje'); });",
+                  "pm.test('exito es false', () => pm.expect(pm.response.json().exito).to.be.false);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/moderacion/sanciones",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "moderacion",
+                "sanciones"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenModerador}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"usuarioId\": 3,\n  \"usuarioNombre\": \"cliente\",\n  \"tipo\": \"BANEO\",\n  \"motivo\": \"Prueba de permisos\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Moderador oculta y suspende 1 día",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Usa el formato común', () => { const r = pm.response.json(); pm.expect(r).to.have.property('exito'); pm.expect(r).to.have.property('mensaje'); });",
+                  "pm.test('exito es true', () => pm.expect(pm.response.json().exito).to.be.true);",
+                  "const r = pm.response.json().datos;",
+                  "pm.test('Reporte RESUELTO con sanción vigente', () => { pm.expect(r.reporte.estado).to.eql('RESUELTO'); pm.expect(r.sancion.tipo).to.eql('SUSPENSION'); pm.expect(r.sancion.vigente).to.be.true; });",
+                  "pm.collectionVariables.set('sancionId', r.sancion.id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/moderacion/reportes/{{reporteId}}/resolver",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "moderacion",
+                "reportes",
+                "{{reporteId}}",
+                "resolver"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenModerador}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"accion\": \"OCULTAR\",\n  \"sancion\": \"SUSPENSION\",\n  \"dias\": 1,\n  \"comentario\": \"Lenguaje ofensivo\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Resolver otra vez (409)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 409', () => pm.response.to.have.status(409));",
+                  "pm.test('Usa el formato común', () => { const r = pm.response.json(); pm.expect(r).to.have.property('exito'); pm.expect(r).to.have.property('mensaje'); });",
+                  "pm.test('exito es false', () => pm.expect(pm.response.json().exito).to.be.false);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/moderacion/reportes/{{reporteId}}/resolver",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "moderacion",
+                "reportes",
+                "{{reporteId}}",
+                "resolver"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenModerador}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"accion\": \"DESCARTAR\",\n  \"comentario\": \"Repetido\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "El comentario oculto no aparece",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Usa el formato común', () => { const r = pm.response.json(); pm.expect(r).to.have.property('exito'); pm.expect(r).to.have.property('mensaje'); });",
+                  "pm.test('exito es true', () => pm.expect(pm.response.json().exito).to.be.true);",
+                  "pm.test('Queda 1 comentario visible', () => pm.expect(pm.response.json().datos.comentarios.length).to.eql(1));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/foro/temas/{{temaId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "foro",
+                "temas",
+                "{{temaId}}"
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          }
+        },
+        {
+          "name": "Usuario suspendido intenta comentar (403)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 403', () => pm.response.to.have.status(403));",
+                  "pm.test('Usa el formato común', () => { const r = pm.response.json(); pm.expect(r).to.have.property('exito'); pm.expect(r).to.have.property('mensaje'); });",
+                  "pm.test('exito es false', () => pm.expect(pm.response.json().exito).to.be.false);",
+                  "pm.test('Explica la suspensión', () => pm.expect(pm.response.json().mensaje).to.contain('no puede publicar'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/foro/temas/{{temaId}}/comentarios",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "foro",
+                "temas",
+                "{{temaId}}",
+                "comentarios"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenJugador}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"contenido\": \"Intento comentar estando suspendido.\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Mis sanciones (jugador)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Usa el formato común', () => { const r = pm.response.json(); pm.expect(r).to.have.property('exito'); pm.expect(r).to.have.property('mensaje'); });",
+                  "pm.test('exito es true', () => pm.expect(pm.response.json().exito).to.be.true);",
+                  "pm.test('Tiene 1 sanción', () => pm.expect(pm.response.json().datos.length).to.eql(1));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/moderacion/sanciones/mias",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "moderacion",
+                "sanciones",
+                "mias"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenJugador}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Admin levanta la suspensión",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Usa el formato común', () => { const r = pm.response.json(); pm.expect(r).to.have.property('exito'); pm.expect(r).to.have.property('mensaje'); });",
+                  "pm.test('exito es true', () => pm.expect(pm.response.json().exito).to.be.true);",
+                  "pm.test('Queda inactiva', () => pm.expect(pm.response.json().datos.activa).to.be.false);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/moderacion/sanciones/{{sancionId}}/levantar",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "moderacion",
+                "sanciones",
+                "{{sancionId}}",
+                "levantar"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenAdmin}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "El jugador vuelve a comentar",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 201', () => pm.response.to.have.status(201));",
+                  "pm.test('Usa el formato común', () => { const r = pm.response.json(); pm.expect(r).to.have.property('exito'); pm.expect(r).to.have.property('mensaje'); });",
+                  "pm.test('exito es true', () => pm.expect(pm.response.json().exito).to.be.true);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/foro/temas/{{temaId}}/comentarios",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "foro",
+                "temas",
+                "{{temaId}}",
+                "comentarios"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenJugador}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"contenido\": \"Gracias, ya revisé las normas de la comunidad.\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Resumen de moderación",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Usa el formato común', () => { const r = pm.response.json(); pm.expect(r).to.have.property('exito'); pm.expect(r).to.have.property('mensaje'); });",
+                  "pm.test('exito es true', () => pm.expect(pm.response.json().exito).to.be.true);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/moderacion/resumen",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "moderacion",
+                "resumen"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenModerador}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "06 Gateway",
+      "description": "",
+      "item": [
+        {
+          "name": "Endpoint interno bloqueado (404)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 404', () => pm.response.to.have.status(404));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Clave-Interna",
+                "value": "intento"
+              }
+            ],
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"items\":[{\"productoId\":1,\"cantidad\":1}]}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/interno/productos/reservar",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "interno",
+                "productos",
+                "reservar"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Salud del gateway",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Estado UP', () => pm.expect(pm.response.json().status).to.eql('UP'));",
+                  "pm.test('Devuelve X-Correlacion-Id', () => pm.expect(pm.response.headers.has('X-Correlacion-Id')).to.be.true);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "auth": {
+              "type": "noauth"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/actuator/health",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "actuator",
+                "health"
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "tokenAdmin",
+      "value": ""
+    },
+    {
+      "key": "tokenModerador",
+      "value": ""
+    },
+    {
+      "key": "tokenCliente",
+      "value": ""
+    },
+    {
+      "key": "tokenJugador",
+      "value": ""
+    },
+    {
+      "key": "sufijo",
+      "value": ""
+    },
+    {
+      "key": "productoId",
+      "value": ""
+    },
+    {
+      "key": "pedidoId",
+      "value": ""
+    },
+    {
+      "key": "categoriaId",
+      "value": ""
+    },
+    {
+      "key": "temaId",
+      "value": ""
+    },
+    {
+      "key": "comentarioId",
+      "value": ""
+    },
+    {
+      "key": "normaId",
+      "value": ""
+    },
+    {
+      "key": "reporteId",
+      "value": ""
+    },
+    {
+      "key": "sancionId",
+      "value": ""
+    }
+  ]
+}
