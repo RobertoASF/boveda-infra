@@ -77,6 +77,18 @@ Los scripts asumen que todos los repositorios están clonados en la misma carpet
 
    Las claves se toman de `DB_CLAVE_USUARIOS`, `DB_CLAVE_CATALOGO`, etc., o se piden por teclado.
 
+Sin SQLcl ni sqlplus, los pasos 2 y 3 se hacen juntos con JDBC y el Wallet. Usa el driver que ya está en el repositorio Maven local (`ojdbc11` y `oraclepki` 23.26.4.0.0) y toma del `.env` las variables `WALLET_DIR`, `DB_ALIAS`, `ORACLE_ADMIN_PASSWORD` y `DB_CLAVE_*`:
+
+```powershell
+.\oracle\cargador\cargar.ps1
+```
+
+```bash
+./oracle/cargador/cargar.sh
+```
+
+Se puede repetir sin riesgo: no recrea usuarios existentes ni recarga esquemas que ya tienen tablas.
+
 `oracle/99_eliminar_esquemas.sql` borra los 5 esquemas para reiniciar la demo.
 
 ## 2. Levantar en local
