@@ -626,6 +626,7 @@
                   "pm.test('Usa el formato común', () => { const r = pm.response.json(); pm.expect(r).to.have.property('exito'); pm.expect(r).to.have.property('mensaje'); });",
                   "pm.test('exito es true', () => pm.expect(pm.response.json().exito).to.be.true);",
                   "const lista = pm.response.json().datos;",
+                  "pm.test('Devuelve X-Correlacion-Id', () => pm.expect(pm.response.headers.has('X-Correlacion-Id')).to.be.true);",
                   "pm.test('Solo trae productos de Imperio', () => lista.forEach(p => pm.expect(p.edicion.codigo).to.eql('IMPERIO')));",
                   "const disponible = lista.find(p => p.stock > 2);",
                   "if (disponible) { pm.collectionVariables.set('productoId', disponible.id); }"
@@ -2581,8 +2582,7 @@
                 "type": "text/javascript",
                 "exec": [
                   "pm.test('Responde 200', () => pm.response.to.have.status(200));",
-                  "pm.test('Estado UP', () => pm.expect(pm.response.json().status).to.eql('UP'));",
-                  "pm.test('Devuelve X-Correlacion-Id', () => pm.expect(pm.response.headers.has('X-Correlacion-Id')).to.be.true);"
+                  "pm.test('Estado UP', () => pm.expect(pm.response.json().status).to.eql('UP'));"
                 ]
               }
             }
