@@ -118,17 +118,24 @@ DOCKERHUB_USUARIO=tu_usuario TAG=1.0.0 ./scripts/publicar_imagenes.sh
 
 Publica `tu_usuario/boveda-<repo>:1.0.0` y `:latest` para los 7 repositorios.
 
-## 4. Docker Lab
+## 4. Despliegue en la nube (GitHub Codespaces)
 
-1. Subir a la sesión `docker-compose.yml`, `.env.ejemplo` y la carpeta del Wallet.
-2. Copiar `.env.ejemplo` a `.env` y completar:
-   - `WALLET_DIR` con la ruta del Wallet en la sesión.
-   - `API_URL` con la URL pública del puerto 8080 de la sesión.
-   - `CORS_ORIGENES` con la URL pública del puerto 80.
-3. Ejecutar `docker compose up -d` y esperar a que `docker compose ps` muestre todos los contenedores como `healthy`.
-4. Abrir el puerto 80 desde la URL pública.
+Play with Docker dejó de funcionar el 1 de marzo de 2026, por eso el despliegue usa GitHub Codespaces: una máquina con Docker y una URL pública por puerto.
 
-Docker Lab tiene poca memoria, por eso cada contenedor Java usa `-Xmx256m` y un límite de 448 MB (`JAVA_OPTS`, `MEMORIA_SERVICIO`).
+1. Crear un Codespace sobre este repositorio (2 núcleos, 8 GB).
+2. Copiar a una carpeta fuera del repositorio `docker-compose.yml`, el Wallet y un `.env` creado desde `.env.ejemplo` con:
+   - `WALLET_DIR` con la ruta del Wallet en el Codespace.
+   - `FRONTEND_PUERTO=4200`.
+   - `API_URL=https://<codespace>-8080.app.github.dev`.
+   - `CORS_ORIGENES=https://<codespace>-4200.app.github.dev`.
+3. Ejecutar `docker compose up -d --wait`.
+4. En la pestaña **Puertos**, reenviar 4200 y 8080 con visibilidad **Public**.
+
+El Codespace se apaga por inactividad. Al encenderlo de nuevo hay que revisar los contenedores con `docker compose ps` y la visibilidad de los puertos.
+
+La base Always Free admite cerca de 30 sesiones y cada microservicio abre hasta 5. Si el stack local y el de la nube corren a la vez, algunos servicios no logran conectarse.
+
+Cada contenedor Java usa `-Xmx256m` y un límite de 448 MB (`JAVA_OPTS`, `MEMORIA_SERVICIO`).
 
 ## 5. Postman
 
