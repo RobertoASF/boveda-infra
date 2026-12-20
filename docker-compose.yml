@@ -11,6 +11,7 @@ x-microservicio: &microservicio
     DB_URL: jdbc:oracle:thin:@${DB_ALIAS:-dbfullstack3_tp}?TNS_ADMIN=/wallet
     JWT_SECRETO: ${JWT_SECRETO:?Define JWT_SECRETO en .env}
     JAVA_OPTS: ${JAVA_OPTS:--Xms96m -Xmx256m}
+    TZ: America/Santiago
   mem_limit: ${MEMORIA_SERVICIO:-448m}
   healthcheck: &salud
     # La imagen eclipse-temurin no trae curl; bash abre la conexión HTTP directamente.
